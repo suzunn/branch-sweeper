@@ -4,9 +4,10 @@ import { resolve } from 'node:path';
 import { parseArgs, UsageError } from '../src/options.js';
 
 test('parseArgs returns conservative defaults', () => {
-  const options = parseArgs([], 'C:/work/project');
+  const cwd = resolve('work/project');
+  const options = parseArgs([], cwd);
 
-  assert.equal(options.repo, resolve('C:/work/project'));
+  assert.equal(options.repo, cwd);
   assert.equal(options.base, 'HEAD');
   assert.equal(options.staleDays, 30);
   assert.equal(options.format, 'text');
@@ -16,6 +17,7 @@ test('parseArgs returns conservative defaults', () => {
 });
 
 test('parseArgs accepts cleanup options', () => {
+  const cwd = resolve('work');
   const options = parseArgs([
     '--repo',
     'repo',
@@ -31,9 +33,9 @@ test('parseArgs accepts cleanup options', () => {
     '--force-gone',
     '--now',
     '2026-06-22T10:00:00Z'
-  ], 'C:/work');
+  ], cwd);
 
-  assert.equal(options.repo, resolve('C:/work/repo'));
+  assert.equal(options.repo, resolve(cwd, 'repo'));
   assert.equal(options.base, 'origin/main');
   assert.equal(options.staleDays, 45);
   assert.equal(options.format, 'json');

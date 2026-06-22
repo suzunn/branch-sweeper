@@ -1,0 +1,25 @@
+{
+  "name": "branch-sweeper",
+  "version": "0.1.0",
+  "description": "I find stale local Git branches and produce safe cleanup plans from the command line",
+  "type": "module",
+  "bin": {
+    "branch-sweeper": "./src/cli.js"
+  },
+  "scripts": {
+    "lint": "node scripts/check-syntax.js",
+    "test": "node --test",
+    "ci": "npm run lint && npm test"
+  },
+  "keywords": [
+    "git",
+    "branches",
+    "cleanup",
+    "cli",
+    "nodejs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

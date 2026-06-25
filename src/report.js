@@ -1,3 +1,6 @@
+/**
+ * Render a cleanup plan in the requested output format.
+ */
 export function renderReport(plan, format = 'text') {
   if (format === 'json') {
     return JSON.stringify(plan, null, 2);
@@ -6,6 +9,9 @@ export function renderReport(plan, format = 'text') {
   return renderText(plan);
 }
 
+/**
+ * Render a cleanup plan as a readable terminal report.
+ */
 export function renderText(plan) {
   const lines = [
     'branch-sweeper',

@@ -4,6 +4,9 @@ import { attachApplyResults, createBranchPlan } from './planner.js';
 export { createBranchPlan, classifyBranch, matchesProtected } from './planner.js';
 export { parseBranchRows, parseMergedBranchNames, parseTrack } from './parser.js';
 
+/**
+ * Load repository branch state and convert it into a conservative cleanup plan.
+ */
 export async function buildPlan(options) {
   const state = await loadRepositoryState(options.repo, options.base);
 
@@ -20,6 +23,9 @@ export async function buildPlan(options) {
   });
 }
 
+/**
+ * Delete every branch marked ready in a plan and attach per-branch results.
+ */
 export async function applyDeletionPlan(plan, options) {
   const results = [];
 

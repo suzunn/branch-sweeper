@@ -19,6 +19,9 @@ export class UsageError extends Error {
   }
 }
 
+/**
+ * Convert CLI tokens into normalized branch-sweeper options.
+ */
 export function parseArgs(argv, cwd = process.cwd()) {
   const options = {
     repo: cwd,
@@ -91,6 +94,9 @@ export function parseArgs(argv, cwd = process.cwd()) {
   };
 }
 
+/**
+ * Render the command-line help text with the current package version.
+ */
 export function usage() {
   return `branch-sweeper ${VERSION}
 

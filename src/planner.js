@@ -1,5 +1,8 @@
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
+/**
+ * Classify every branch and return a sorted cleanup plan with summary counts.
+ */
 export function createBranchPlan({
   branches,
   mergedBranches,
@@ -36,6 +39,9 @@ export function createBranchPlan({
   };
 }
 
+/**
+ * Merge deletion results back into an existing plan after --apply runs.
+ */
 export function attachApplyResults(plan, results) {
   const resultMap = new Map(results.map((result) => [result.name, result]));
   const branches = plan.branches.map((branch) => {
@@ -59,6 +65,9 @@ export function attachApplyResults(plan, results) {
   };
 }
 
+/**
+ * Classify one branch as keep, review, or ready based on age, merge, and safety signals.
+ */
 export function classifyBranch(branch, context) {
   const ageDays = calculateAgeDays(branch.committedAt, context.now);
   const merged = context.mergedBranches.has(branch.name);
@@ -123,6 +132,9 @@ export function classifyBranch(branch, context) {
   return review(item, 'stale branch is not merged into the selected base');
 }
 
+/**
+ * Check a branch name against protected branch names and simple asterisk globs.
+ */
 export function matchesProtected(name, patterns) {
   return patterns.some((pattern) => matchSimpleGlob(name, pattern));
 }

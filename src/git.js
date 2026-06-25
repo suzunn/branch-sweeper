@@ -11,6 +11,9 @@ export class GitError extends Error {
   }
 }
 
+/**
+ * Read local branch metadata and merge status from a Git repository.
+ */
 export async function loadRepositoryState(repo, base) {
   const [branchOutput, mergedOutput] = await Promise.all([
     runGit(repo, ['branch', `--format=${BRANCH_FORMAT}`]),
@@ -23,11 +26,17 @@ export async function loadRepositoryState(repo, base) {
   };
 }
 
+/**
+ * Delete a local branch with the normal or force deletion mode selected by the plan.
+ */
 export async function deleteBranch(repo, branchName, mode) {
   const deleteFlag = mode === 'force' ? '-D' : '-d';
   return runGit(repo, ['branch', deleteFlag, '--', branchName]);
 }
 
+/**
+ * Run a Git command in a repository and return stdout, preserving stderr in GitError.
+ */
 export function runGit(repo, args) {
   return new Promise((resolve, reject) => {
     const command = ['git', '-C', repo, ...args];

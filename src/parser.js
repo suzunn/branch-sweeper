@@ -1,3 +1,6 @@
+/**
+ * Parse NUL-delimited git branch --format output into branch records.
+ */
 export function parseBranchRows(output) {
   return output
     .split(/\r?\n/)
@@ -16,6 +19,9 @@ export function parseBranchRows(output) {
     });
 }
 
+/**
+ * Parse git branch --merged output into a set of merged branch names.
+ */
 export function parseMergedBranchNames(output) {
   return new Set(
     output
@@ -25,6 +31,9 @@ export function parseMergedBranchNames(output) {
   );
 }
 
+/**
+ * Parse upstream tracking text such as ahead, behind, and gone markers.
+ */
 export function parseTrack(trackText) {
   const text = trackText.trim();
 
